@@ -1,0 +1,331 @@
+/* ==========================================================
+   Glassmorphism To-Do App (vanilla CSS)
+   1. Variables  2. Base  3. Card  4. Progress
+   5. Form       6. Tasks 7. Buttons 8. Utilities
+   ========================================================== */
+
+/* 1. Variables ------------------------------------------- */
+:root {
+  --font: "Poppins", system-ui, sans-serif;
+
+  --text: #f3eef2;
+  --text-muted: rgba(243, 238, 242, 0.6);
+
+  --accent: #d9899b;        /* soft dusty rose */
+  --accent-soft: #e6a9b6;
+  --edit: #dfb26b;          /* muted amber */
+
+  --glass: rgba(255, 255, 255, 0.07);
+  --glass-strong: rgba(255, 255, 255, 0.12);
+  --glass-border: rgba(255, 255, 255, 0.18);
+  --glass-blur: blur(18px) saturate(140%);
+
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+  --shadow: 0 20px 50px rgba(8, 8, 18, 0.45);
+}
+
+/* 2. Base ------------------------------------------------ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  font-family: var(--font);
+  color: var(--text);
+
+  /* Calm dusk gradient + two very soft glows behind the glass */
+  /* background:
+    radial-gradient(circle at 20% 15%, rgba(217, 137, 155, 0.18), transparent 45%),
+    radial-gradient(circle at 85% 85%, rgba(122, 124, 190, 0.20), transparent 50%),
+    linear-gradient(160deg, #1b1a2b 0%, #2a2238 50%, #3a2c3f 100%);
+  background-attachment: fixed; */
+  background-image: url(203524.jpg);
+  background-size: cover;
+  background-position: center;
+}
+
+/* 3. Card ------------------------------------------------ */
+.app {
+  width: min(100%, 420px);
+  padding: 32px 28px 36px;
+  background: var(--glass);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.app__header {
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.app__title {
+  font-size: 1.9rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+/* 4. Progress -------------------------------------------- */
+.progress {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+  padding: 18px 20px;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+}
+
+.progress__info {
+  flex: 1;
+}
+
+.progress__message {
+  margin-bottom: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.progress__bar {
+  display: block;
+  width: 100%;
+  height: 6px;
+  appearance: none;
+  -webkit-appearance: none;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+.progress__bar::-webkit-progress-bar {
+  background: transparent;
+}
+
+.progress__bar::-webkit-progress-value {
+  background: var(--accent-soft);
+  border-radius: var(--radius-pill);
+  transition: width 0.4s ease;
+}
+
+.progress__bar::-moz-progress-bar {
+  background: var(--accent-soft);
+  border-radius: var(--radius-pill);
+}
+
+/* .progress__counter {
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  flex-shrink: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  } */
+  
+  .progress__counter {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3em;          /* flex ignores the spaces around "/", so add the gap back */
+    white-space: nowrap; /* extra safety: never wrap onto a new line */
+    
+    width: 76px;
+    height: 76px;
+    background: rgba(217, 137, 155, 0.35);
+  /* ...keep the rest as it is... */
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 50%;
+    box-shadow: 0 8px 24px rgba(217, 137, 155, 0.2);
+}
+
+/* 5. Form ------------------------------------------------ */
+.task-form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.task-form__input {
+  flex: 1;
+  min-width: 0;
+  padding: 13px 20px;
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--text);
+  background: var(--glass-strong);
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  outline: none;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.task-form__input::placeholder {
+  color: var(--text-muted);
+}
+
+.task-form__input:focus {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: var(--glass-border);
+}
+
+/* 6. Tasks ----------------------------------------------- */
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0;
+  list-style: none;
+}
+
+.task {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 10px 10px 16px;
+  background: var(--glass-strong);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-pill);
+  transition: background 0.2s;
+}
+
+.task:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+/* Custom round checkbox */
+.task__checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  cursor: pointer;
+  background: transparent;
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  border-radius: 50%;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.task__checkbox:checked {
+  background: var(--accent-soft) center / 12px no-repeat
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231b1a2b' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E");
+  border-color: var(--accent-soft);
+}
+
+.task__checkbox:focus-visible,
+.icon-btn:focus-visible {
+  outline: 2px solid var(--accent-soft);
+  outline-offset: 2px;
+}
+
+.task__label {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+/* Completed look comes from CSS alone: no JS class needed */
+.task__checkbox:checked + .task__label {
+  color: var(--text-muted);
+  text-decoration: line-through;
+}
+
+.task__actions {
+  display: flex;
+  gap: 8px;
+}
+
+.empty-state {
+  padding: 18px 0 4px;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* 7. Buttons --------------------------------------------- */
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  padding: 0;
+  cursor: pointer;
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  transition: transform 0.15s, filter 0.15s;
+}
+
+.icon-btn svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon-btn:hover {
+  transform: scale(1.08);
+  filter: brightness(1.1);
+}
+
+.icon-btn:active {
+  transform: scale(0.95);
+}
+
+.icon-btn--add {
+  width: 44px;
+  height: 44px;
+  background: var(--glass-strong);
+  border: 1px solid var(--glass-border);
+}
+
+.icon-btn--add svg {
+  width: 20px;
+  height: 20px;
+}
+
+.icon-btn--edit {
+  background: var(--edit);
+  color: #3a2c1a;
+}
+
+.icon-btn--delete {
+  background: var(--accent);
+}
+
+/* 8. Utilities ------------------------------------------- */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

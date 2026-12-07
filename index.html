@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To-Do App</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  <script defer src="script.js"></script>
+   <script src="https://cdn.jsdelivr.net/npm/@tsparticles/confetti@4.4.0/tsparticles.confetti.bundle.min.js"></script>
+</head>
+
+<body>
+  <main class="app">
+
+    <header class="app__header">
+      <h1 class="app__title">To-Do App</h1>
+    </header>
+
+    <!-- Progress: JS will update the <progress> value/max, the counter and the message -->
+    <section class="progress" aria-labelledby="progress-message">
+      <div class="progress__info">
+        <h2 class="progress__message" id="progress-message">Keep it up!</h2>
+        <progress class="progress__bar" id="progress-bar" value="" max="">0 of 3 done</progress>
+      </div>
+      <p class="progress__counter" aria-live="polite">
+        <span id="done-count"></span> / <span id="total-count"></span>
+      </p>
+    </section>
+
+    <!-- Add task form: JS can listen for the "submit" event on this form -->
+    <form class="task-form" id="task-form">
+      <label class="visually-hidden" for="task-input">New task</label>
+      <input class="task-form__input" id="task-input" type="text"
+             placeholder="Add a new task..." autocomplete="off" required>
+
+      <button class="icon-btn icon-btn--add" id="task-submit" type="submit" aria-label="Add task">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+    </form>
+
+    <!-- Task list: each task is one <li>. JS can create/remove these items -->
+    <ul class="task-list" id="task-list">
+
+      <!-- <li class="task">
+        <input class="task__checkbox" type="checkbox" id="task-1">
+        <label class="task__label" for="task-1">CSSnippets</label>
+        <div class="task__actions">
+          <button class="icon-btn icon-btn--edit" type="button" aria-label="Edit task">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-4-4L4 16v4z"/></svg>
+          </button>
+          <button class="icon-btn icon-btn--delete" type="button" aria-label="Delete task">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 11v6M14 11v6M6 7l1 12h10l1-12M9 7V4h6v3"/></svg>
+          </button>
+        </div>
+      </li>
+
+      <li class="task">
+        <input class="task__checkbox" type="checkbox" id="task-2">
+        <label class="task__label" for="task-2">HTML</label>
+        <div class="task__actions">
+          <button class="icon-btn icon-btn--edit" type="button" aria-label="Edit task">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-4-4L4 16v4z"/></svg>
+          </button>
+          <button class="icon-btn icon-btn--delete" type="button" aria-label="Delete task">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 11v6M14 11v6M6 7l1 12h10l1-12M9 7V4h6v3"/></svg>
+          </button>
+        </div>
+      </li>
+
+      <li class="task">
+        <input class="task__checkbox" type="checkbox" id="task-3" checked>
+        <label class="task__label" for="task-3">CSS</label>
+        <div class="task__actions">
+          <button class="icon-btn icon-btn--edit" type="button" aria-label="Edit task">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-4-4L4 16v4z"/></svg>
+          </button>
+          <button class="icon-btn icon-btn--delete" type="button" aria-label="Delete task">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 11v6M14 11v6M6 7l1 12h10l1-12M9 7V4h6v3"/></svg>
+          </button>
+        </div>
+      </li> -->
+
+    </ul>
+
+    <!-- Shown when the list is empty (hidden by default, toggle with JS) -->
+    <p class="empty-state" id="empty-state">No tasks yet. Add your first one above.</p>
+
+  </main>
+</body>
+</html>
